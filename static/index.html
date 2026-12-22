@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="{{token}}">
+<title>bg-remover</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside id="images">
+  <h1>bg-remover</h1>
+  <button id="add" class="primary">Add images</button>
+  <input id="file" type="file" accept="image/*" multiple hidden>
+  <form id="url-form">
+    <input id="url" type="text" inputmode="url" placeholder="Paste an image URL" aria-label="Image URL" autocomplete="off" spellcheck="false">
+    <button>Get</button>
+  </form>
+  <ul id="list"></ul>
+</aside>
+
+<main>
+  <header id="toolbar" hidden>
+    <div class="segmented" role="group" aria-label="Step">
+      <button data-tab="touch">Touch up</button>
+      <button data-tab="fit">Fit to card</button>
+    </div>
+    <div class="tools" data-for="touch">
+      <div class="segmented" role="group" aria-label="Brush">
+        <button data-tool="erase" title="Erase (E)">Erase</button>
+        <button data-tool="restore" title="Restore (R)">Restore</button>
+        <button data-tool="pan" title="Pan (hold Space)">Pan</button>
+      </div>
+      <label>Brush <input id="brush" type="range" min="2" max="150" value="24" title="[ and ] also change this"></label>
+      <label title="Shave pixels off the edge if a light outline shows">Trim edge <input id="trim" type="number" min="0" max="10" value="0"></label>
+      <label><input id="ghost" type="checkbox" checked> Show removed</label>
+      <select id="model" aria-label="Cutout model">
+        <option value="manga">Manga model</option>
+        <option value="general">General model</option>
+      </select>
+      <button id="recut">Redo cutout</button>
+      <button id="keep-all" title="Bring back the whole original image">Keep all</button>
+    </div>
+    <div class="tools" data-for="fit">
+      <label>W <input id="art-w" type="number" min="1" step="1"></label>
+      <label>H <input id="art-h" type="number" min="1" step="1"></label>
+      <label><input id="lock" type="checkbox" checked> Keep proportions</label>
+      <button id="fill">Fit width</button>
+      <button id="contain">Fit all</button>
+      <button id="flip">Flip</button>
+    </div>
+    <span class="spacer"></span>
+    <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+  </header>
+  <div id="stage">
+    <canvas id="canvas" tabindex="0" aria-label="Editor"></canvas>
+    <div id="empty">
+      <p><strong>Drop manga panels here</strong></p>
+      <p>You can also paste an image, or add one from a file or URL.</p>
+    </div>
+    <div id="busy" hidden></div>
+  </div>
+  <footer id="hint"></footer>
+</main>
+
+<aside id="output" hidden>
+  <section>
+    <h2>Card type</h2>
+    <div id="kinds" role="group" aria-label="Card type">
+      <button data-kind="character">Character</button>
+      <button data-kind="stand">Stand</button>
+      <button data-kind="effect">Effect</button>
+      <button data-kind="item">Item</button>
+      <button data-kind="none">No frame</button>
+    </div>
+    <div id="canvas-size" hidden>
+      <label>Canvas <input id="canvas-w" type="number" min="1" max="4096"></label>
+      <label>× <input id="canvas-h" type="number" min="1" max="4096"></label>
+    </div>
+  </section>
+  <section>
+    <h2>Preview</h2>
+    <div id="previews">
+      <figure><img id="preview-2" alt="Card at 2x"><figcaption>2x</figcaption></figure>
+      <figure><img id="preview-1" alt="Card at 1x"><figcaption>1x</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2>Save to file</h2>
+    <label class="row">Name <input id="name" type="text" spellcheck="false" autocomplete="off"></label>
+    <select id="what" aria-label="What to save">
+      <option value="aseprite">Aseprite file (template + art)</option>
+      <option value="card">Finished card (PNG)</option>
+      <option value="art">Placed art, no frame (PNG)</option>
+      <option value="full">Full-size cutout (PNG)</option>
+    </select>
+    <div id="sizes">
+      <label><input type="checkbox" value="2" checked> 2x</label>
+      <label><input type="checkbox" value="1" checked> 1x</label>
+    </div>
+    <div class="buttons">
+      <button id="save" class="primary">Save as…</button>
+      <button id="save-all">Save all…</button>
+    </div>
+  </section>
+  <section>
+    <h2>Add to spritesheet</h2>
+    <div class="buttons">
+      <select id="sheet" aria-label="Spritesheet"></select>
+      <button id="browse">Browse…</button>
+    </div>
+    <p id="slot"></p>
+    <div class="buttons">
+      <button id="append" class="primary">Add card</button>
+      <button id="append-all">Add all</button>
+    </div>
+  </section>
+</aside>
+<div id="toast" role="status" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
